@@ -81,7 +81,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 28px 40px;color:var(--mute);font
   <h1>Polynesian <span>Paper Towel</span> Holder</h1>
   <p>I designed this vertical kitchen-roll holder with carved Tahitian patterns: sea turtles, hibiscus, tiare flowers and tattoo motifs. Pick a wall and a pole, turn the model around, then download the files and print it in PETG without supports.</p>
  </div>
- <div class="links"><a class="pill" href="#gallery">Pictures</a><a class="pill alt" id="gh" href="https://github.com/mayerwin/polynesian-paper-towel-holder">Files on GitHub</a></div>
+ <div class="links"><a class="pill" href="#gallery">Pictures</a><a class="pill alt" id="gh" href="https://github.com/mayerwin/polynesian-paper-towel-holder" target="_blank" rel="noopener">Files on GitHub</a></div>
 </div>
 
 <main class="app">
@@ -105,7 +105,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 28px 40px;color:var(--mute);font
   <div class="step"><h2>What to print</h2>
    <table><thead><tr><th>Part</th><th>Layer</th><th class="n">Filament</th><th class="n">Time</th></tr></thead><tbody id="parts"></tbody></table>
    <p class="note">Every file is a 3MF in print orientation. Weights and times are from Bambu Studio for a Bambu Lab H2C with Generic PETG, 4 walls and 15 % gyroid infill; other printers will differ. ≈ marks an estimate from the part's volume, scaled from a sliced pattern.</p>
-   <p class="note"><a href="https://github.com/mayerwin/polynesian-paper-towel-holder/tree/main/print">Ready-to-print files for the H2C</a>: the tattoo honu and aute spine, the shark teeth spiral pole, the disc and both core brakes, already sliced.</p>
+   <p class="note"><a href="https://github.com/mayerwin/polynesian-paper-towel-holder/tree/main/print" target="_blank" rel="noopener">Ready-to-print files for the H2C</a>: the tattoo honu and aute spine, the shark teeth spiral pole, the disc and both core brakes, already sliced.</p>
   </div>
  </aside>
 </main>
@@ -160,7 +160,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 28px 40px;color:var(--mute);font
 <div id="zoom"><img alt=""></div>
 
 <footer>
- <p>Designed by Erwin Mayer. Files under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: print it, change it and share your changes, with credit, not for sale.</p>
+ <p>Designed by Erwin Mayer. Files under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: print it, change it and share your changes, with credit, not for sale.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -192,7 +192,7 @@ function sync(){
  $('#wName').textContent=W(st.wall)[2];$('#pName').textContent=P(st.pole)[2];
  const base=`base-${st.shape}-${W(st.wall)[1]}`,pole=`pole-${P(st.pole)[1]}`;
  const rows=[[base,'Base, '+(st.shape=='spine'?'spine':'tall wall')+', '+W(st.wall)[2],'0.20 mm'],[pole,'Pole, '+P(st.pole)[2].toLowerCase(),'0.12 mm'],['disc','Disc','0.20 mm']];
- let g=0,t=0;const tr=(f,name,lh,cls='')=>{const s=STATS[f]||[];return `<tr class="${cls}"><td><a href="${RAW}${f}.3mf" download>${name}</a></td><td>${lh}</td><td class="n">${fmtG(s[0],s[2])}</td><td class="n">${fmtT(s[1],s[2])}</td></tr>`;};
+ let g=0,t=0;const tr=(f,name,lh,cls='')=>{const s=STATS[f]||[];return `<tr class="${cls}"><td><a href="${RAW}${f}.3mf" target="_blank" rel="noopener">${name}</a></td><td>${lh}</td><td class="n">${fmtG(s[0],s[2])}</td><td class="n">${fmtT(s[1],s[2])}</td></tr>`;};
  let e=0,h=rows.map(r=>{const s=STATS[r[0]]||[0,0];g+=s[0];t+=s[1];e=e||s[2];return tr(...r);}).join('');
  h+=`<tr class="tot"><td>Total</td><td></td><td class="n">${fmtG(g,e)}</td><td class="n">${fmtT(t,e)}</td></tr>`;
  h+=tr('brake-firm','Core brake, firm (optional)','0.16 mm','opt-row')+tr('brake-light','Core brake, light (optional)','0.16 mm','opt-row');
