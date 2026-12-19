@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polynesian Paper Towel Holder</title>
+<meta name="description" content="A 3D-printable vertical paper towel holder with carved Tahitian patterns. Choose a wall and a pole, see it in 3D, download the files.">
+<style>
+:root{--sand:#f3ede3;--sand2:#e9e0d1;--card:#fbf8f3;--ink:#1d2629;--mute:#5d6a6c;--lagoon:#0f5c60;--lagoon2:#e3efee;--coral:#cf5a33;--line:#dcd2c2;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+a{color:var(--lagoon)}
+.top{padding:34px 28px 18px;max-width:1500px;margin:0 auto;display:flex;gap:28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.top h1{font-size:clamp(30px,4.2vw,52px);line-height:1.05}
+.top h1 span{color:var(--coral)}
+.top p{margin:10px 0 0;max-width:720px;color:var(--mute);font-size:17px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.pill.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.app{max-width:1500px;margin:0 auto;padding:0 28px 28px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);gap:24px;align-items:start}
+.stage{position:sticky;top:16px;height:calc(100vh - 32px);min-height:560px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#fbf7f0 0%,#efe6d8 60%,#e4d8c6 100%);box-shadow:0 1px 0 #fff inset,0 20px 50px -30px rgba(40,30,10,.35)}
+#cv{width:100%;height:100%;display:block;touch-action:none}
+.ctrls{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ctrls button{appearance:none;border:0;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);color:var(--ink);padding:10px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.ctrls button[aria-pressed="true"]{background:var(--lagoon);color:#fff}
+.ctrls button:hover{transform:translateY(-1px)}
+.badge{position:absolute;left:18px;top:16px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border-radius:12px;padding:10px 14px;font-size:14px;max-width:70%}
+.badge b{display:block;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:18px}
+.badge small{color:var(--mute)}
+#load{position:absolute;right:18px;top:18px;background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;opacity:0;transition:opacity .25s}
+#load.on{opacity:.9}
+.lbl{position:absolute;transform:translate(-50%,-100%);background:var(--ink);color:#fff;padding:5px 10px;border-radius:8px;font-size:13px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s}
+.lbl.on{opacity:.92}
+.panel{display:flex;flex-direction:column;gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.step h2{font-size:21px;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.step h2 i{font-style:normal;font:700 13px system-ui,sans-serif;color:#fff;background:var(--coral);border-radius:999px;width:24px;height:24px;display:inline-grid;place-items:center;transform:translateY(-2px)}
+.step h2 em{font:500 14px system-ui,sans-serif;color:var(--mute);font-style:normal;margin-left:auto}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.opt{appearance:none;border:1.5px solid transparent;background:#fff;border-radius:12px;padding:6px 6px 8px;cursor:pointer;text-align:center;font:600 12.5px/1.25 system-ui,sans-serif;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+.opt img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:var(--sand2);margin-bottom:6px}
+.opt.wide img{aspect-ratio:5/6}
+.opt.pole img{aspect-ratio:1/3.2;object-fit:contain;background:linear-gradient(#f6f1e9,#ece3d4)}
+.opt small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+.opt:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}
+.opt[aria-pressed="true"]{border-color:var(--lagoon);box-shadow:0 0 0 3px var(--lagoon2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td a{font-weight:600;text-decoration:none}
+td a:hover{text-decoration:underline}
+tr.opt-row td{color:var(--mute)}
+tr.tot td{border-bottom:0;font-weight:700}
+.note{color:var(--mute);font-size:13.5px;margin:10px 0 0}
+.gal{max-width:1500px;margin:0 auto;padding:10px 28px 40px}
+.gal h2{font-size:30px;margin:0 0 16px}
+.gal .row{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);margin-bottom:18px}
+.gal .row.two{grid-template-columns:1.25fr 1fr}
+.gal figure{margin:0;background:#e9e7e3;border-radius:16px;overflow:hidden;position:relative}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.03)}
+.gal figcaption{position:absolute;left:12px;bottom:10px;background:rgba(255,255,255,.88);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
+.gal .wide{grid-column:1/-1}
+#zoom{position:fixed;inset:0;background:rgba(20,22,24,.88);display:none;place-items:center;z-index:9;cursor:zoom-out}
+#zoom.on{display:grid}#zoom img{max-width:94vw;max-height:94vh;border-radius:10px}
+@media (max-width:1050px){.gal .row{grid-template-columns:1fr 1fr}.gal .row.two{grid-template-columns:1fr}}
+.info{max-width:1500px;margin:0 auto;padding:10px 28px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.info .step ul,.info .step ol{margin:0;padding-left:20px}
+.info .step li{margin:5px 0}
+footer{max-width:1500px;margin:0 auto;padding:0 28px 40px;color:var(--mute);font-size:14px}
+@media (max-width:1050px){.app{grid-template-columns:1fr}.stage{position:relative;top:0;height:68vh}.info{grid-template-columns:1fr}}
+@media (max-width:520px){.g5{grid-template-columns:repeat(4,1fr)}.top,.app,.info,footer{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div>
+  <h1>Polynesian <span>Paper Towel</span> Holder</h1>
+  <p>I designed this vertical kitchen-roll holder with carved Tahitian patterns: sea turtles, hibiscus, tiare flowers and tattoo motifs. Pick a wall and a pole, turn the model around, then download the files and print it in PETG without supports.</p>
+ </div>
+ <div class="links"><a class="pill" href="#gallery">Pictures</a><a class="pill alt" id="gh" href="https://github.com/mayerwin/polynesian-paper-towel-holder">Files on GitHub</a></div>
+</div>
+
+<main class="app">
+ <section class="stage" id="stage">
+  <canvas id="cv" aria-label="3D view of the holder"></canvas>
+  <div class="badge" id="badge"></div>
+  <div id="load">Loading…</div>
+  <div id="lbls"></div>
+  <div class="ctrls">
+   <button id="bRoll" aria-pressed="false">Roll</button>
+   <button id="bBrake" aria-pressed="false">Core brake</button>
+   <button id="bParts" aria-pressed="false">Show the parts</button>
+   <button id="bSpin" aria-pressed="true">Pause</button>
+  </div>
+ </section>
+
+ <aside class="panel">
+  <div class="step"><h2><i>1</i>Wall shape</h2><div class="grid g2" id="oShape"></div></div>
+  <div class="step"><h2><i>2</i>Wall pattern<em id="wName"></em></h2><div class="grid g4" id="oWall"></div></div>
+  <div class="step"><h2><i>3</i>Pole<em id="pName"></em></h2><div class="grid g5" id="oPole"></div></div>
+  <div class="step"><h2>What to print</h2>
+   <table><thead><tr><th>Part</th><th>Layer</th><th class="n">Filament</th><th class="n">Time</th></tr></thead><tbody id="parts"></tbody></table>
+   <p class="note">Every file is a 3MF in print orientation. Weights and times are from Bambu Studio for a Bambu Lab H2C with Generic PETG, 4 walls and 15 % gyroid infill; other printers will differ. ≈ marks an estimate from the part's volume, scaled from a sliced pattern.</p>
+   <p class="note"><a href="https://github.com/mayerwin/polynesian-paper-towel-holder/tree/main/print">Ready-to-print files for the H2C</a>: the tattoo honu and aute spine, the shark teeth spiral pole, the disc and both core brakes, already sliced.</p>
+  </div>
+ </aside>
+</main>
+
+<section class="info">
+ <div class="step"><h2>Print it</h2>
+  <ul>
+   <li>PETG, no supports. 4 walls, 15 % gyroid.</li>
+   <li>Base and disc at 0.20 mm, no brim. Pole at 0.12 mm with a 5 mm brim. Core brake at 0.16 mm with a 3 mm brim.</li>
+   <li>The base and the pole need 280 mm of build height.</li>
+   <li>The tallest relief is about 2.5 mm. Every line is at least one nozzle wide, so a 0.4 mm nozzle prints all of it.</li>
+  </ul>
+ </div>
+ <div class="step"><h2>Put it together</h2>
+  <ol>
+   <li>Six rubber bumpers (12.7 mm) into the recesses under the base.</li>
+   <li>Optional: a bag of sand or steel shot in the bays under the disc, if your holder tips when you tear a sheet.</li>
+   <li>Disc in, rays up, its two notches over the two tabs beside the stud.</li>
+   <li>Screw the pole on.</li>
+   <li>Optional: clip the core brake onto the pole above its lower collar, the pin in the small hole.</li>
+   <li>Drop the roll over the pole.</li>
+  </ol>
+  <p class="note">To lift the disc later, unscrew the pole and put a fingertip in one of the two notches in the centre.</p>
+ </div>
+ <div class="step"><h2>What fits</h2>
+  <ul>
+   <li>Rolls up to 160 mm across and 280 mm tall. Inside, the wall is 1 mm from a full roll.</li>
+   <li>Cores at least 34 mm across (the ball on the pole is 33 mm).</li>
+   <li>The roll turns freely. The optional core brake presses the inside of the cardboard core, so a sheet tears off with one hand. It comes in two strengths and is made for 40 mm cores.</li>
+   <li>About 169 mm across, 280 mm tall at the back.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="gal" id="gallery">
+ <h2>Pictures</h2>
+ <div class="row">
+  <figure><img src="img/hero-spine.jpg" alt="The spine wall with the tattoo honu and aute pattern and the shark teeth spiral pole"><figcaption>Spine, front</figcaption></figure>
+  <figure><img src="img/back-spine.jpg" alt="The spine wall from the back"><figcaption>Spine, back</figcaption></figure>
+  <figure><img src="img/hero-tall.jpg" alt="The tall wall from the front"><figcaption>Tall wall, front</figcaption></figure>
+  <figure><img src="img/back-tall.jpg" alt="The tall wall from the back"><figcaption>Tall wall, back</figcaption></figure>
+ </div>
+ <div class="row two">
+  <figure><img src="img/parts.jpg" alt="The parts: base, disc, pole and core brake"><figcaption>The parts</figcaption></figure>
+  <figure><img src="img/poles.jpg" alt="The ten pole patterns side by side"><figcaption>The ten poles</figcaption></figure>
+ </div>
+ <div class="row two">
+  <figure class="wide"><img src="img/walls-spine.jpg" alt="The seven wall patterns on the spine"><figcaption>Seven patterns on the spine</figcaption></figure>
+  <figure class="wide"><img src="img/walls-tall.jpg" alt="The seven wall patterns on the tall wall"><figcaption>Seven patterns on the tall wall</figcaption></figure>
+ </div>
+</section>
+<div id="zoom"><img alt=""></div>
+
+<footer>
+ <p>Designed by Erwin Mayer. Files under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: print it, change it and share your changes, with credit, not for sale.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.gal img').forEach(i=>i.onclick=()=>{$('#zoom img').src=i.src;$('#zoom').classList.add('on');});$('#zoom').onclick=()=>$('#zoom').classList.remove('on');
+const REPO='https://github.com/mayerwin/polynesian-paper-towel-holder',RAW=REPO+'/raw/main/parts/';
+const SHAPES=[['spine','Spine','Low at the front, rising round the back'],['tall','Tall wall','High all round the back']];
+const WALLS=[['tt_aute','tattoo-honu-aute','Tattoo honu and aute'],['tt_tiare','tattoo-honu-tiare','Tattoo honu and tiare'],['tatau','tatau','Tatau'],['aute','honu-aute','Honu and aute'],['tiare','honu-tiare','Honu and tiare'],['paoti','honu-paoti',"Honu pa'oti"],['family','honu-family','Honu family']];
+const POLES=[['niho_helix','shark-teeth-spiral','Shark teeth, spiral'],['niho_rings','shark-teeth-rings','Shark teeth, rings'],['honu_shell','turtle-shell','Turtle shell'],['flutes','twisted-flutes','Twisted flutes'],['bamboo','bamboo','Bamboo'],['pahu','drum-lashing','Drum lashing'],['spearheads','spearheads','Spearheads'],['waves','ocean-curls','Ocean curls'],['rope','sennit-binding','Sennit binding'],['scales','fish-scales','Fish scales']];
+/*STATS*/const STATS={"base-spine-honu-aute":[217.2,43229,1],"base-spine-honu-family":[210.1,41834,1],"base-spine-honu-paoti":[204.4,40696,1],"base-spine-honu-tiare":[215.4,42873,1],"base-spine-tatau":[197.5,39313,1],"base-spine-tattoo-honu-aute":[207.2,41237],"base-spine-tattoo-honu-tiare":[205.3,40873,1],"base-tall-honu-aute":[200.5,39917,1],"base-tall-honu-family":[196.5,39123,1],"base-tall-honu-paoti":[191.0,38019,1],"base-tall-honu-tiare":[199.4,39702,1],"base-tall-tatau":[185.3,36878,1],"base-tall-tattoo-honu-aute":[190.9,37996,1],"base-tall-tattoo-honu-tiare":[189.8,37781,1],"brake-firm":[5.2,4413],"brake-light":[4.1,4430],"disc":[21.3,2605],"pole-bamboo":[60.8,31698,1],"pole-drum-lashing":[55.9,29136,1],"pole-fish-scales":[73.4,38239,1],"pole-ocean-curls":[55.1,28719,1],"pole-sennit-binding":[68.5,35716,1],"pole-shark-teeth-rings":[60.7,31665,1],"pole-shark-teeth-spiral":[55.0,28653],"pole-spearheads":[56.9,29646,1],"pole-turtle-shell":[71.4,37199,1],"pole-twisted-flutes":[73.8,38477,1]};/*END*/
+const st={shape:'spine',wall:'tt_aute',pole:'niho_helix'};
+{const h=location.hash.slice(1).split('/');if(SHAPES.some(s=>s[0]==h[0]))st.shape=h[0];if(WALLS.some(w=>w[0]==h[1]))st.wall=h[1];if(POLES.some(p=>p[0]==h[2]))st.pole=h[2];}
+const W=id=>WALLS.find(w=>w[0]==id),P=id=>POLES.find(p=>p[0]==id);
+const fmtT=(s,e)=>{if(!s)return '–';const m=Math.round(s/(e?600:60))*(e?10:1);return (e?'≈ ':'')+(m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'));};
+const fmtG=(g,e)=>g?(e?'≈ ':'')+Math.round(g)+' g':'–';
+
+function opts(host,items,key,cls,img,sub){host.innerHTML=items.map(it=>`<button class="opt ${cls}" data-v="${it[0]}" aria-pressed="false"><img alt="" loading="lazy" src="${img(it)}">${(sub?it[1]:it[2])}${sub?`<small>${it[2]}</small>`:''}</button>`).join('');
+ host.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st[key]=b.dataset.v;sync();});}
+opts($('#oShape'),SHAPES,'shape','wide',s=>`assets/thumb_shape_${s[0]}.jpg`,true);
+opts($('#oPole'),POLES,'pole','pole',p=>`assets/thumb_pole_${p[0]}.jpg`);
+function wallOpts(){opts($('#oWall'),WALLS,'wall','',w=>`assets/thumb_${st.shape}_${w[0]}.jpg`);}
+let lastShape=null;
+function sync(){
+ if(lastShape!=st.shape){wallOpts();lastShape=st.shape;}
+ for(const [id,k] of [['#oShape','shape'],['#oWall','wall'],['#oPole','pole']])$(id).querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==st[k]));
+ $('#wName').textContent=W(st.wall)[2];$('#pName').textContent=P(st.pole)[2];
+ const base=`base-${st.shape}-${W(st.wall)[1]}`,pole=`pole-${P(st.pole)[1]}`;
+ const rows=[[base,'Base, '+(st.shape=='spine'?'spine':'tall wall')+', '+W(st.wall)[2],'0.20 mm'],[pole,'Pole, '+P(st.pole)[2].toLowerCase(),'0.12 mm'],['disc','Disc','0.20 mm']];
+ let g=0,t=0;const tr=(f,name,lh,cls='')=>{const s=STATS[f]||[];return `<tr class="${cls}"><td><a href="${RAW}${f}.3mf" download>${name}</a></td><td>${lh}</td><td class="n">${fmtG(s[0],s[2])}</td><td class="n">${fmtT(s[1],s[2])}</td></tr>`;};
+ let e=0,h=rows.map(r=>{const s=STATS[r[0]]||[0,0];g+=s[0];t+=s[1];e=e||s[2];return tr(...r);}).join('');
+ h+=`<tr class="tot"><td>Total</td><td></td><td class="n">${fmtG(g,e)}</td><td class="n">${fmtT(t,e)}</td></tr>`;
+ h+=tr('brake-firm','Core brake, firm (optional)','0.16 mm','opt-row')+tr('brake-light','Core brake, light (optional)','0.16 mm','opt-row');
+ $('#parts').innerHTML=h;
+ $('#badge').innerHTML=`<b>${W(st.wall)[2]}</b><small>${st.shape=='spine'?'Spine':'Tall wall'} · ${P(st.pole)[2]} pole</small>`;
+ history.replaceState(null,'',`#${st.shape}/${st.wall}/${st.pole}`);
+ if(window.__show)window.__show();
+}
+
+if(!window.THREE){$('#load').textContent='The 3D view needs WebGL and the three.js library; reload to try again.';$('#load').classList.add('on');sync();}
+else{
+const TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=t=>t*t*(3-2*t),sm3=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t);};
+const cv=$('#cv'),host=$('#stage');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,5,6000),ctl=new THREE.OrbitControls(cam,cv);
+ctl.target.set(0,140,0);ctl.enableDamping=true;ctl.minDistance=60;ctl.maxDistance=2000;ctl.maxPolarAngle=1.52;ctl.autoRotate=true;ctl.autoRotateSpeed=.6;
+cam.position.set(560,420,900);
+S.add(new THREE.HemisphereLight(0xfffaf2,0xcbbfae,.8));
+const sun=new THREE.DirectionalLight(0xffffff,.85);sun.position.set(-320,720,460);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-450,right:450,top:450,bottom:-450,near:100,far:2200});sun.shadow.bias=-.0004;S.add(sun);
+const fill=new THREE.DirectionalLight(0xfff0de,.3);fill.position.set(520,240,-320);S.add(fill);
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(5000,5000),new THREE.ShadowMaterial({opacity:.16}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;S.add(gnd);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,side:THREE.DoubleSide},o));
+const LAYERS={value:1};
+function layerLines(sh,lh=.2){sh.uniforms.uLayers=LAYERS;
+ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vLZ;varying vec3 vUpV;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLZ=position.z;vUpV=normalMatrix*vec3(0.,0.,1.);');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vLZ;varying vec3 vUpV;uniform float uLayers;').replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{float lz=vLZ/${lh.toFixed(2)},k=uLayers*clamp(1.-2.4*fwidth(lz),0.,1.);if(k>0.){vec3 up=normalize(vUpV);normal=normalize(normal+up*(.55*k*sin(6.2831853*lz)));}}`);}
+const BONE=0xebe5d9;
+const boneR=M(BONE,{roughness:.9,side:THREE.FrontSide}),boneD=M(BONE,{roughness:.82});boneR.onBeforeCompile=boneD.onBeforeCompile=sh=>layerLines(sh);
+const boneP=M(BONE,{roughness:.82});boneP.onBeforeCompile=sh=>layerLines(sh,.12);boneP.customProgramCacheKey=()=>'p012';
+const brakeM=M(0xf2e5c3,{roughness:.55});
+const mesh=(geo,m,cast=true)=>{const o=new THREE.Mesh(geo,m);o.castShadow=cast;o.receiveShadow=true;return o;};
+const b64buf=t=>{const s=atob(t.trim()),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;};
+const binMesh=buf=>{const h=new Uint32Array(buf,0,2),nv=h[0],nt=h[1],f=new Float32Array(buf,8,6);
+ const q=new Uint16Array(buf,32,nv*3),n8=new Int8Array(buf,32+nv*6,nv*3),off=32+nv*9+((4-(nv*9)%4)%4),ix=new Uint32Array(buf,off,nt*3);
+ const Pp=new Float32Array(nv*3),N=new Float32Array(nv*3);for(let i=0;i<nv*3;i++){const a=i%3;Pp[i]=f[a]+q[i]*f[3+a];N[i]=n8[i]/127;}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Pp,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setIndex(new THREE.BufferAttribute(ix,1));return g;};
+const getMesh=f=>fetch('assets/'+f).then(r=>r.text()).then(b64buf).then(binMesh);
+/* relief maps: 0.25 mm per pixel, 16 bits (R high byte, G low byte), 0 to 2.5 mm */
+const imgH16=src=>fetch(src).then(r=>r.blob()).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+ const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,im.width,im.height).data,a=new Float32Array(im.width*im.height);
+ for(let i=0;i<a.length;i++)a[i]=(d[4*i]*256+d[4*i+1])/65535*2.5;return {w:im.width,h:im.height,a,px:.25};});
+const bil=(H,col,row)=>{row=Math.max(0,Math.min(H.h-1.001,row));col=((col%H.w)+H.w)%H.w;const c0=Math.floor(col),r0=Math.floor(row),c1=(c0+1)%H.w,fc=col-c0,fr=row-r0;
+ return (H.a[r0*H.w+c0]*(1-fc)+H.a[r0*H.w+c1]*fc)*(1-fr)+(H.a[(r0+1)*H.w+c0]*(1-fc)+H.a[(r0+1)*H.w+c1]*fc)*fr;};
+/* the wall's outline, as in the print model: inside 81 mm, outside 82.4 mm plus the relief; rim 15.2 mm, peak 280 mm */
+const G=(()=>{const RREF=92.4,spA=160/180*Math.PI*RREF,spK=0.534214695196404,spC=8,spRC=10,spRF=8,rim=15.2,peak=280;
+ const lin=s=>{const d=Math.max(spA-s,0);return rim+spK*d*d/(d+spC);},kk=spK*(1-spC*spC/((2*spA+spC)*(2*spA+spC))),zc=lin(-spA)-kk*spRC-spRC*Math.sqrt(1+kk*kk),ac=-spA+spRC,at=ac+spRC*kk/Math.sqrt(1+kk*kk);
+ const top=(p,sp)=>{if(sp){let s=p*RREF;const H=Math.PI*RREF;s=((s+H)%(2*H)+2*H)%(2*H)-H;if(s>spA)return rim;if(s<-spA){const e=Math.min(Math.max(s+spA+spRF,0),spRF);return rim+spRF-Math.sqrt(spRF*spRF-e*e);}if(s<at){const d=Math.min(Math.max(s-ac,-spRC),spRC);return zc+Math.sqrt(spRC*spRC-d*d);}return lin(s);}
+  const u=Math.min(Math.abs(p)/(2*Math.PI/3),1);return rim+(peak-rim)*Math.pow(1-u*u,1.5);};
+ return {R:82.4,RI:81,SH:Math.PI*82.4,top};})();
+function wallGeo(Hw,sp){
+ const n=1660,no=800,na=10,ni=24,ZM=sp?305:285,hw=(p,z)=>bil(Hw,(G.R*p+G.SH)/Hw.px-.5,(ZM-z)/Hw.px-.5),k=2+no+(na-2)+(ni-1),N1=n+1,Pp=new Float32Array(N1*k*3),U=new Float32Array(N1*k*2),SW=Hw.px*Hw.w,SHh=Hw.px*Hw.h;
+ for(let i=0;i<N1;i++){const p=-Math.PI+2*Math.PI*i/n,sn=Math.sin(p),cs=Math.cos(p),u=(G.R*p+G.SH)/SW,zt=G.top(p,sp),rad=(G.R+hw(p,zt)-G.RI)/2,cz=zt-rad,cr=G.RI+rad;let q=i*k*3,qu=i*k*2;
+  const put=(r,z)=>{Pp[q++]=r*sn;Pp[q++]=r*cs;Pp[q++]=z;U[qu++]=u;U[qu++]=(ZM-z)/SHh;};put(G.RI,0);put(G.R+hw(p,0)-1,0);
+  for(let j=0;j<no;j++){const z=1+(cz-1)*j/(no-1);put(G.R+hw(p,z),z);}
+  for(let j=1;j<na-1;j++){const a=Math.PI*j/(na-1);put(cr+rad*Math.cos(a),cz+rad*Math.sin(a));}
+  for(let j=0;j<ni-1;j++)put(G.RI,cz*(1-j/(ni-1)));}
+ const I0=[],I1=[];for(let i=0;i<n;i++)for(let j=0;j<k;j++){const j2=(j+1)%k,a=i*k+j,b=(i+1)*k+j,c=(i+1)*k+j2,d=i*k+j2,T=(j>=2&&j<1+no)?I0:I1;T.push(a,c,b,a,d,c);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Pp,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));
+ g.setIndex(new THREE.BufferAttribute(new Uint32Array(I0.concat(I1)),1));g.addGroup(0,I0.length,0);g.addGroup(I0.length,I1.length,1);g.computeVertexNormals();
+ const Nm=g.attributes.normal.array;for(let j=0;j<k;j++){const a=3*j,b=3*(n*k+j);for(let c=0;c<3;c++){const v=(Nm[a+c]+Nm[b+c])/2;Nm[a+c]=Nm[b+c]=v;}}return g;}
+function wallMat(Hw){/* the outside's normal at every 0.25 mm pixel */
+ const w=Hw.w,h=Hw.h,a=Hw.a,px=Hw.px,D=new Uint8Array(w*h*4);
+ for(let i=0;i<h;i++){const i0=Math.max(i-1,0),i1=Math.min(i+1,h-1);for(let j=0;j<w;j++){const j0=(j-1+w)%w,j1=(j+1)%w,hs=(a[i*w+j1]-a[i*w+j0])/(2*px),hz=(a[i0*w+j]-a[i1*w+j])/((i1-i0)*px),
+  p=((j+.5)*px-G.SH)/G.R,sn=Math.sin(p),cs=Math.cos(p),x=sn-hs*cs,y=cs+hs*sn,z=-hz,l=Math.hypot(x,y,z),o=4*(i*w+j);D[o]=(x/l*.5+.5)*255+.5;D[o+1]=(y/l*.5+.5)*255+.5;D[o+2]=(z/l*.5+.5)*255+.5;D[o+3]=255;}}
+ const t=new THREE.DataTexture(D,w,h);t.wrapS=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=R.capabilities.getMaxAnisotropy();t.needsUpdate=true;
+ const m=M(BONE,{roughness:.82,normalMap:t,normalMapType:THREE.ObjectSpaceNormalMap});m.onBeforeCompile=sh=>layerLines(sh);return [m,boneD];}
+/* the pole from its foot to the neck under the ball (the print model's profile), drawn as in round 19 and lowered 3.2 mm with the disc */
+function poleGeo(Hp){
+ const n=352,nz=905,z0=14.4,z1=240.5,PR=14,PZ1=246,col=z=>[24,233].reduce((a,c)=>a+2.2*Math.pow(Math.cos(Math.max(-.5,Math.min(.5,(z-c)/8))*Math.PI),2),0),
+  foot=z=>z<=18.4?18.5:(z<22.9?14+4.5*Math.pow(1-(z-18.4)/4.5,2):0);
+ const Pp=new Float32Array(n*nz*3);for(let i=0;i<n;i++)for(let j=0;j<nz;j++){const p=TAU*i/n,z=z0+(z1-z0)*j/(nz-1),fade=sm3(16.4,21.4,z),
+  r=Math.max(PR+Math.max(bil(Hp,PR*p/Hp.px-.5,(PZ1-z)/Hp.px-.5)*fade,col(z))-5*sm3(237.5,244,z),foot(z)),o=(i*nz+j)*3;Pp[o]=r*Math.sin(p);Pp[o+1]=r*Math.cos(p);Pp[o+2]=z;}
+ const I=new Uint32Array(n*(nz-1)*6);let k=0;for(let i=0;i<n;i++){const i2=(i+1)%n;for(let j=0;j<nz-1;j++){const a=i*nz+j,b=i2*nz+j,c=i2*nz+j+1,d=i*nz+j+1;I[k++]=a;I[k++]=b;I[k++]=c;I[k++]=a;I[k++]=c;I[k++]=d;}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Pp,3));g.setIndex(new THREE.BufferAttribute(I,1));g.computeVertexNormals();return g;}
+
+const cad=new THREE.Group();cad.rotation.x=-Math.PI/2;S.add(cad);
+const wallG=new THREE.Group(),poleG=new THREE.Group(),poleInner=new THREE.Group(),discG=new THREE.Group(),brakeG=new THREE.Group(),rollG=new THREE.Group();
+cad.add(wallG,poleG,discG,rollG);poleG.add(poleInner);poleInner.rotation.z=Math.PI;poleInner.add(brakeG);poleInner.position.z=-3.2;brakeG.visible=false;
+/* the roll: 160 x 280 mm, 40 mm core, standing on the disc's rays */
+{const tc=document.createElement('canvas');tc.width=tc.height=128;const g=tc.getContext('2d');g.fillStyle='#fbfbf9';g.fillRect(0,0,128,128);g.strokeStyle='#ecebe7';g.lineWidth=2;
+ for(let i=-128;i<=128;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i+128,128);g.stroke();g.beginPath();g.moveTo(i+128,0);g.lineTo(i,128);g.stroke();}
+ g.fillStyle='#e2e0da';for(let y=0;y<4;y++)for(let x=0;x<4;x++){g.beginPath();g.arc(x*32+16,y*32+16,4,0,TAU);g.fill();}
+ const tx=new THREE.CanvasTexture(tc);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(14,8);tx.encoding=THREE.sRGBEncoding;
+ const paper=M(0xffffff,{map:tx,roughness:.97}),paperTop=M(0xf6f4ef,{roughness:1}),card=M(0xb28a5c,{roughness:.95});
+ const z0=16,H=280,side=mesh(new THREE.CylinderGeometry(80,80,H,160,1,true).rotateX(Math.PI/2),paper);side.position.z=z0+H/2;
+ const ring=new THREE.RingGeometry(20.6,80,160);const top=mesh(ring,paperTop);top.position.z=z0+H;const bot=mesh(ring,paperTop);bot.position.z=z0;
+ const core=mesh(new THREE.CylinderGeometry(20.6,20.6,H,48,1,true).rotateX(Math.PI/2),card);core.position.z=z0+H/2;rollG.add(side,top,bot,core);}
+const cache={};const once=(k,f)=>cache[k]||(cache[k]=f());
+let loading=0;const busy=d=>{loading+=d;$('#load').classList.toggle('on',loading>0);};
+const track=p=>{busy(1);return p.finally(()=>busy(-1));};
+Promise.all([getMesh('inner.b64'),getMesh('disc.b64'),getMesh('top.b64'),getMesh('brake.b64')]).then(([gi,gd,gt,gb])=>{
+ cad.add(mesh(gi,boneR));const dm=mesh(gd,boneR);dm.position.z=14.4;discG.add(dm);poleInner.add(mesh(gt,boneP));brakeG.add(mesh(gb,brakeM));});
+let wantW='',wantP='';
+window.__show=()=>{
+ const wk=st.shape+'_'+st.wall,pk=st.pole;
+ if(wk!=wantW){wantW=wk;track(once('w'+wk,()=>imgH16(`assets/wall_${wk}.png`).then(Hw=>{const m=mesh(wallGeo(Hw,st.shape=='spine'),wallMat(Hw));m.name=wk;return m;}))).then(m=>{if(wantW!=wk)return;wallG.clear();wallG.add(m);});}
+ if(pk!=wantP){wantP=pk;track(once('p'+pk,()=>imgH16(`assets/pole_${pk}.png`).then(Hp=>mesh(poleGeo(Hp),boneP)))).then(m=>{if(wantP!=pk)return;poleInner.children.filter(c=>c.userData.pole).forEach(c=>poleInner.remove(c));m.userData.pole=1;poleInner.add(m);});}
+};
+/* controls */
+let spin=true,roll=false,explodeT=0,explode=0;
+const press=(b,on)=>b.setAttribute('aria-pressed',on);
+$('#bSpin').onclick=()=>{spin=!spin;ctl.autoRotate=spin;$('#bSpin').textContent=spin?'Pause':'Turn';press($('#bSpin'),spin);};
+$('#bRoll').onclick=()=>{roll=!roll;press($('#bRoll'),roll);};
+$('#bBrake').onclick=()=>{brakeG.visible=!brakeG.visible;press($('#bBrake'),brakeG.visible);if(brakeG.visible&&roll&&!explodeT){roll=false;press($('#bRoll'),false);}};
+$('#bParts').onclick=()=>{explodeT=explodeT?0:1;press($('#bParts'),!!explodeT);$('#bParts').textContent=explodeT?'Put it together':'Show the parts';};
+/* labels in the parts view */
+const LB=[['Base',wallG,[0,-60,120]],['Disc',discG,[0,0,20]],['Pole, screws on',poleG,[0,0,250]],['Core brake (optional)',brakeG,[0,0,60]]].map(([t,o,p])=>{const d=document.createElement('div');d.className='lbl';d.textContent=t;$('#lbls').appendChild(d);return {d,o,p:new THREE.Vector3(...p)};});
+function resize(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(host);resize();
+let last=performance.now(),fPrev=1;const v=new THREE.Vector3();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ explode+=Math.sign(explodeT-explode)*Math.min(Math.abs(explodeT-explode),dt*.8);const e1=ez(cl(explode/.35)),e2=ez(cl((explode-.35)/.65));
+ discG.position.set(235*e2,0,70*e1);poleG.position.set(-235*e2,0,24*e2);brakeG.position.set(0,0,0);brakeG.position.x=-95*e2;brakeG.position.z=60*e2;
+ rollG.visible=roll&&explode<.02;
+ const fz=1+.5*ez(explode);if(Math.abs(fz-fPrev)>1e-4){v.copy(cam.position).sub(ctl.target).multiplyScalar(fz/fPrev);cam.position.copy(ctl.target).add(v);fPrev=fz;}
+ ctl.update();R.render(S,cam);
+ const on=explode>.9,Wd=host.clientWidth,Hd=host.clientHeight;for(const l of LB){const vis=on&&l.o.visible&&(l.o!==brakeG||brakeG.visible);l.d.classList.toggle('on',vis);if(vis){l.o.updateMatrixWorld();v.copy(l.p).applyMatrix4(l.o.matrixWorld).project(cam);l.d.style.left=(v.x*.5+.5)*Wd+'px';l.d.style.top=(-v.y*.5+.5)*Hd+'px';}}
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+sync();
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+*.3mf binary
+*.stl binary
+*.png binary
+*.jpg binary
+*.b64 text eol=lf
+*.sh text eol=lf
+*.html text eol=lf
+*.md text eol=lf
