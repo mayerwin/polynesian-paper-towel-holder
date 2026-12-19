@@ -9,7 +9,7 @@ Everything needed to publish the model on MakerWorld. MakerWorld wants photos of
 | Category | Household (kitchen) |
 | Tags | paper towel holder, kitchen roll, kitchen, Polynesian, Tahiti, honu, sea turtle, tiare, hibiscus, PETG, no supports |
 | Cover | photos of the printed holder, then `../img/hero-spine.jpg`, `../img/back-spine.jpg`, `../img/hero-tall.jpg`, `../img/back-tall.jpg`, `../img/walls-spine.jpg`, `../img/walls-tall.jpg`, `../img/poles.jpg`, `../img/parts.jpg` |
-| Print profile | `Polynesian-Paper-Towel-Holder_H2C_PETG.3mf` (built from `../parts/`, not in the repository): 4 plates, see below |
+| Print profile | `Polynesian-Paper-Towel-Holder_H2C_PETG.3mf` (built from `../parts/`, not in the repository): 4 plates, see below. It holds the model and the settings but no G-code: MakerWorld slices it in the cloud, and someone with another printer can switch the printer in Bambu Studio and keep every object |
 | Raw model files | every file in `../parts/` (14 bases, 10 poles, the disc, 2 core brakes) |
 | Bill of materials | 6 self-adhesive rubber bumpers, 12.7 mm (1/2 in) across, up to 3 mm thick. Optional: a bag of dry sand (about 0.5 kg) or steel shot |
 | Licence | CC BY-NC-SA 4.0 |
@@ -25,7 +25,7 @@ Sliced for the H2C with Bambu's own presets (Generic PETG, 0.20 mm Standard), fi
 3. Disc. 0.20 mm, 21 g, 43 min.
 4. Core brakes, firm and light (optional). 0.16 mm, 3 mm brim.
 
-Before uploading, open the profile in Bambu Studio, check the plates and save it once (Ctrl+S).
+Weights and times above are from slicing the same parts with the same settings. Before uploading, open the profile in Bambu Studio, check the plates and save it once (Ctrl+S), without slicing: a project saved after slicing still keeps its objects, but an exported sliced plate file (G-code only) would not, and MakerWorld refuses those.
 
 ## Description
 

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 # the MakerWorld print profile is built from parts/ and uploaded there
 makerworld/*.3mf
+makerworld/*.png
+makerworld/profiles/

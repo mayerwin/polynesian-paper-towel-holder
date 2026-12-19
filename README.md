@@ -27,7 +27,7 @@ I designed this vertical paper towel holder with carved Tahitian patterns: sea t
 
 ### Ready to print on a Bambu Lab H2C
 
-[`print/`](print) has the spine with Tattoo honu and aute, the shark teeth spiral pole, the disc and both core brakes, sliced and checked. Open a file in Bambu Studio and print it.
+[`print/`](print) has the spine with Tattoo honu and aute, the shark teeth spiral pole, the disc and both core brakes, sliced and checked. Open a file in Bambu Studio and print it. These files hold only the H2C G-code, not the model: for any other printer, use the 3MF files in `parts/`.
 
 | File | Part | Layer | Filament | Time |
 |---|---|---|---|---|
